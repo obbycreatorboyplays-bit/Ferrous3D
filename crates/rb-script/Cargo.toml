@@ -1,0 +1,11 @@
+[package]
+name = "rb-script"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+rb-core = { path = "../rb-core" }
+serde_json.workspace = true
+anyhow.workspace = true
+rustpython = { version = "0.4", default-features = false, features = ["stdlib", "freeze-stdlib", "importlib"] }
+rustpython-vm = { version = "0.4", default-features = false, features = ["compiler", "serde"] }

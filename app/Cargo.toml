@@ -1,0 +1,35 @@
+[package]
+name = "rust-blender"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "rust-blender"
+path = "src/main.rs"
+
+[[bin]]
+name = "rb-cli"
+path = "src/cli.rs"
+
+[dependencies]
+rb-core = { path = "../crates/rb-core" }
+rb-script = { path = "../crates/rb-script" }
+rb-mcp = { path = "../crates/rb-mcp" }
+rayon = "1.10"
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+image.workspace = true
+base64.workspace = true
+bytemuck = { version = "1", features = ["derive"] }
+pollster = "0.4"
+wgpu = "25"
+qrcode = { version = "0.14", default-features = false }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+eframe = { version = "0.32", default-features = false, features = ["wgpu", "default_fonts"] }
+objc2 = "0.5"
+
+[target.'cfg(not(target_os = "ios"))'.dependencies]
+eframe = { version = "0.32", default-features = false, features = ["wgpu", "default_fonts", "x11"] }

@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = ["crates/rb-core", "crates/rb-script", "crates/rb-mcp", "app"]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2021"
+
+[workspace.dependencies]
+glam = { version = "0.29", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "hdr", "exr"] }
+gltf = { version = "1.4", default-features = false, features = ["import", "utils", "names", "KHR_materials_emissive_strength"] }
+anyhow = "1"
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 16
+debug = 0
+strip = "symbols"
+panic = "unwind"
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 2
+
+# iOS fixes: nix 0.27 uses macOS-only libc items; rustpython-vm calls libc::system (absent on iOS).
+[patch.crates-io]
+nix = { path = "patches/nix-0.27.1" }
+rustpython-vm = { path = "patches/rustpython-vm-0.4.0" }
+rustpython-stdlib = { path = "patches/rustpython-stdlib-0.4.0" }
